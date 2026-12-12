@@ -32,7 +32,7 @@ class PostcodeGeocoder
         $response = \curl_exec($ch);
         $httpCode = \curl_getinfo(handle: $ch, option: CURLINFO_HTTP_CODE);
 
-        $lookupFailed = $response === false || $httpCode !== 200;
+        $lookupFailed = !\is_string($response) || $httpCode !== 200;
         if ($lookupFailed) return null;
 
         $data = \json_decode($response, associative: true);
