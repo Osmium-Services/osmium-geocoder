@@ -18,6 +18,7 @@ namespace Osmium\Services\Geocoder\Models;
  */
 class PostcodeGeocoder
 {
+    /** @return array{latitude: float, longitude: float}|null|null */
     public function geocode(string $postcode): ?array
     {
         $encodedPostcode = \rawurlencode($postcode);
